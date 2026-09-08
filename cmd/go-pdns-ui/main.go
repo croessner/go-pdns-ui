@@ -19,6 +19,12 @@ var (
 func main() {
 	if len(os.Args) > 1 {
 		switch os.Args[1] {
+		case "--healthcheck":
+			if err := healthcheck(app.LoadConfigFromEnv().ListenAddress); err != nil {
+				fmt.Fprintln(os.Stderr, err)
+				os.Exit(1)
+			}
+			return
 		case "--version", "-version", "version":
 			fmt.Printf("go-pdns-ui version=%s commit=%s build_date=%s\n", version, commit, buildDate)
 			return

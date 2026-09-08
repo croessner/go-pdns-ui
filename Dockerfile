@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM golang:1.26.5 AS builder
+FROM --platform=$BUILDPLATFORM golang:1.26.8 AS builder
 
 WORKDIR /src
 
@@ -38,5 +38,8 @@ COPY --from=builder /out/go-pdns-ui /usr/local/bin/go-pdns-ui
 
 USER app
 EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+    CMD ["/usr/local/bin/go-pdns-ui", "--healthcheck"]
 
 ENTRYPOINT ["/usr/local/bin/go-pdns-ui"]

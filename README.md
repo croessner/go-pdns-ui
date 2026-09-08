@@ -167,6 +167,9 @@ Important discovery URL behavior:
 
 ## Setup
 
+Build and CI use Go 1.26.8, including the security fixes introduced in Go
+1.26.6. Keep the module, Docker builder, and workflow versions aligned.
+
 Create your local env file:
 
 ```bash
@@ -229,6 +232,13 @@ make sbom
 ```
 
 ## Docker
+
+The image runs as the unprivileged `app` user. Its healthcheck requests the
+local `/login` page and requires HTTP 200 within three seconds. The probe uses
+`GO_PDNS_UI_LISTEN_ADDRESS` (default `:8080`), maps wildcard addresses to loopback,
+and bypasses outbound HTTP proxies and redirects. Run it manually with
+`go-pdns-ui --healthcheck` inside the container. This checks HTTP liveness only;
+it does not verify PowerDNS, PostgreSQL, or OIDC availability.
 
 Build:
 
