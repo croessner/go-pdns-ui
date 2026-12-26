@@ -1,6 +1,6 @@
 # go-pdns-ui Development Guidelines
 
-This repository is a Go 1.26.8 web application for managing PowerDNS zones.
+This repository is a Go 1.26.12 web application for managing PowerDNS zones.
 Keep `go.mod`, `Dockerfile`, GitHub Actions, vendored dependencies, and project
 documentation aligned when toolchain details change.
 

@@ -167,8 +167,8 @@ Important discovery URL behavior:
 
 ## Setup
 
-Build and CI use Go 1.26.8, including the security fixes introduced in Go
-1.26.6. Keep the module, Docker builder, and workflow versions aligned.
+Build and CI use Go 1.26.12. Keep the module, Docker builder, and workflow
+versions aligned.
 
 Create your local env file:
 

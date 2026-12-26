@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM golang:1.26.8 AS builder
+FROM --platform=$BUILDPLATFORM golang:1.26.12 AS builder
 
 WORKDIR /src
 
